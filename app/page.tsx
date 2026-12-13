@@ -170,7 +170,7 @@ export default function Home() {
         <p>Muktinath, Mustang, Nepal</p>
 
         <p className="mt-4 text-sm text-gray-400">
-          © {new Date().getFullYear()} Muktinath Darshan. All rights reserved.
+          © 2026 Muktinath Darshan. All rights reserved.
         </p>
       </footer>
     </main>
