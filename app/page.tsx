@@ -27,6 +27,7 @@ export default function Home() {
   const [selectedRoom, setSelectedRoom] = useState("");
     const [checkInDate, setCheckInDate] = useState("");
   const [checkOutDate, setCheckOutDate] = useState("");
+  const [numberOfGuests, setNumberOfGuests] = useState("1");
 
   return (
     <main className="min-h-screen bg-white text-gray-800">
@@ -168,7 +169,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+            
       {/* Contact */}
       <section id="contact" className="px-6 py-20">
         <div className="mx-auto max-w-3xl rounded-2xl bg-stone-100 px-8 py-12 text-center text-stone-900">
@@ -198,6 +199,8 @@ export default function Home() {
   placeholder="Your phone number"
   value={guestPhone}
   onChange={(e) => setGuestPhone(e.target.value)}
+  minLength={7}
+  maxLength={15}
   required
   className="w-full rounded-lg px-4 py-3 text-gray-900"
 />
@@ -220,7 +223,12 @@ export default function Home() {
 <input
   type="date"
   value={checkInDate}
-  onChange={(e) => setCheckInDate(e.target.value)}
+  onChange={(e) => {
+  setCheckInDate(e.target.value);
+  if (checkOutDate && checkOutDate <= e.target.value) {
+    setCheckOutDate("");
+  }
+}}
   required
   className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-gray-900"
   style={{ colorScheme: "light" }}
@@ -231,36 +239,67 @@ export default function Home() {
 </label>
 <input
   type="date"
+  min={checkInDate || undefined}
   value={checkOutDate}
   onChange={(e) => setCheckOutDate(e.target.value)}
   required
   className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-gray-900"
   style={{ colorScheme: "light" }}
 />
-
+<div>
+  <label className="mb-2 block text-sm font-semibold text-stone-800">
+    Number of Guests
+  </label>
+  <input
+    type="number"
+    min="1"
+    max="200"
+    step="1"
+    value={numberOfGuests}
+    onChange={(e) => setNumberOfGuests(e.target.value)}
+    required
+    placeholder="Enter number of guests"
+    className="w-full rounded-lg px-4 py-3 text-gray-900"
+  />
+</div>
 <button
   type="button"
   onClick={() => {
-    if (!guestName || !guestPhone || !selectedRoom || !checkInDate || !checkOutDate) {
+    if (!guestName || !guestPhone || !selectedRoom || !checkInDate || !checkOutDate || !numberOfGuests) {
       alert("Please complete all booking fields.");
       return;
     }
+    if (guestPhone.trim().length < 7 || guestPhone.trim().length > 15) {
+  alert("Please enter a phone number between 7 and 15 characters.");
+  return;
+}
+const guestCount = Number(numberOfGuests);
+
+if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 200) {
+  alert("Please enter a number of guests between 1 and 200.");
+  return;
+}
 
     if (checkOutDate <= checkInDate) {
       alert("Check-out date must be after check-in date.");
       return;
     }
 
-    const message = `Hello, I would like to enquire about booking at Muktinath Darshan.
+    const message = `NEW BOOKING ENQUIRY - MUKTINATH DARSHAN
 
-Name: ${guestName}
+Hello, I would like to enquire about a room booking.
+
+Guest Details:
+
+Guest Name: ${guestName}
 Phone: ${guestPhone}
 Room: ${selectedRoom}
+Number of Guests: ${numberOfGuests}
 Check-in: ${checkInDate}
 Check-out: ${checkOutDate}`;
 
     window.open(
-      `https://wa.me/9840826738?text=${encodeURIComponent(message)}`,
+      `https://wa.me/9779840826738?text=${encodeURIComponent(message)}`,
       "_blank"
     );
   }}
@@ -271,7 +310,7 @@ Check-out: ${checkOutDate}`;
 </div>
 
           <a
-            href="https://wa.me/9840826738"
+            href="https://wa.me/9779840826738"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-lg bg-green-400 px-8 py-4 font-semibold text-white hover:bg-green-700"
