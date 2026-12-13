@@ -115,9 +115,19 @@ export default function Home() {
                 key={room.name}
                 className="overflow-hidden rounded-xl bg-white shadow-md"
               >
-                <div className="flex h-48 items-center justify-center bg-amber-100 text-6xl">
-                  🏔️
-                </div>
+                <div className="relative h-48 w-full">
+  <img
+    src={
+  room.name === rooms[0].name
+    ? "/images/bedroom-1.png"
+    : room.name === rooms[1].name
+      ? "/images/bedroom-2.png"
+      : "/images/bedroom-2.png"
+}
+    alt="Guest bedroom at Muktinath Darshan"
+    className="h-full w-full object-cover"
+  />
+</div>
 
                 <div className="p-6">
                   <h3 className="mb-3 text-xl font-bold">{room.name}</h3>
