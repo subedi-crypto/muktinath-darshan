@@ -38,10 +38,15 @@ export default function Home() {
         </a>
       </nav>
 
+
       {/* Hero */}
       <section
         id="home"
-        className="flex min-h-[570px] items-center justify-center bg-gradient-to-r from-amber-950 to-stone-700 px-6 py-24 text-center text-white"
+        className="relative flex min-h-[570px] items-center justify-center bg-cover bg-center px-6 py-24 text-center text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/hotel.png')",
+        }}
       >
         <div className="max-w-3xl">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
@@ -65,6 +70,7 @@ export default function Home() {
           </a>
         </div>
       </section>
+
 
       {/* About */}
       <section id="about" className="px-6 py-20 md:px-20">
