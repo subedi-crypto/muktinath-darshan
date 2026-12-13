@@ -3,14 +3,17 @@ const rooms = [
   {
     name: "Standard Room",
     description: "A comfortable accommodation option for your stay.",
+    price: 3500,
   },
   {
     name: "Deluxe Room",
     description: "A welcoming room option for guests visiting Muktinath.",
+    price: 5000,
   },
   {
     name: "Family Room",
     description: "An accommodation option for families and groups.",
+    price: 4000,
   },
 ];
 
@@ -27,7 +30,7 @@ export default function Home() {
           <a href="#home" className="hover:text-amber-700">Home</a>
           <a href="#about" className="hover:text-amber-700">About</a>
           <a href="#rooms" className="hover:text-amber-700">Rooms</a>
-          <a href="#contact" className="hover:text-amber-700">Contact</a>
+        
         </div>
 
         <a
@@ -131,16 +134,23 @@ export default function Home() {
 
                 <div className="p-6">
                   <h3 className="mb-3 text-xl font-bold">{room.name}</h3>
+                  <p className="mb-3 text-lg font-bold text-amber-700">
+                    NPR {room.price.toLocaleString("en-IN")} / night
+                  </p>
 
                   <p className="mb-6 leading-7 text-gray-600">
                     {room.description}
                   </p>
 
                   <a
-                    href="#contact"
-                    className="font-semibold text-amber-800 hover:underline"
+                    href={`https://wa.me/9840826738?text=${encodeURIComponent(
+                      `Hello, I would like to enquire about the ${room.name} at Muktinath Darshan.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block rounded-lg bg-amber-700 px-5 py-3 font-semibold text-white hover:bg-amber-800"
                   >
-                    Enquire Now →
+                    Enquire on WhatsApp
                   </a>
                 </div>
               </article>
