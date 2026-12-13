@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 
 const rooms = [
   {
@@ -18,6 +22,12 @@ const rooms = [
 ];
 
 export default function Home() {
+    const [guestName, setGuestName] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
+  const [selectedRoom, setSelectedRoom] = useState("");
+    const [checkInDate, setCheckInDate] = useState("");
+  const [checkOutDate, setCheckOutDate] = useState("");
+
   return (
     <main className="min-h-screen bg-white text-gray-800">
       {/* Navigation */}
@@ -161,28 +171,116 @@ export default function Home() {
 
       {/* Contact */}
       <section id="contact" className="px-6 py-20">
-        <div className="mx-auto max-w-3xl rounded-2xl bg-amber-950 px-8 py-12 text-center text-white">
+        <div className="mx-auto max-w-3xl rounded-2xl bg-stone-100 px-8 py-12 text-center text-stone-900">
           <h2 className="mb-5 text-3xl font-bold">
             Plan Your Stay With Us
           </h2>
 
-          <p className="mb-8 text-amber-100">
+          <p className="mb-8 text-stone-600">
             Contact Muktinath Darshan for booking enquiries and
             information about room availability.
           </p>
+          <h3 className="mb-5 text-2xl font-bold text-stone-900">
+            Booking Enquiry Form
+            </h3>
+          <div className="mx-auto mb-8 grid max-w-xl gap-4 text-left">
+  <input
+  type="text"
+  placeholder="Your full name"
+  value={guestName}
+  onChange={(e) => setGuestName(e.target.value)}
+  required
+  className="w-full rounded-lg px-4 py-3 text-gray-900"
+/>
+
+  <input
+  type="tel"
+  placeholder="Your phone number"
+  value={guestPhone}
+  onChange={(e) => setGuestPhone(e.target.value)}
+  required
+  className="w-full rounded-lg px-4 py-3 text-gray-900"
+/>
+
+ <select
+  value={selectedRoom}
+  onChange={(e) => setSelectedRoom(e.target.value)}
+  required
+  className="w-full rounded-lg px-4 py-3 text-gray-900"
+>
+  <option value="">Select a room</option>
+  <option value="Standard Room">Standard Room</option>
+  <option value="Deluxe Room">Deluxe Room</option>
+  <option value="Family Room">Family Room</option>
+</select>
+
+ <label className="text-sm font-semibold text-stone-800">
+  Check-in date
+</label>
+<input
+  type="date"
+  value={checkInDate}
+  onChange={(e) => setCheckInDate(e.target.value)}
+  required
+  className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-gray-900"
+  style={{ colorScheme: "light" }}
+/>
+
+<label className="text-sm font-semibold text-stone-800">
+  Check-out date
+</label>
+<input
+  type="date"
+  value={checkOutDate}
+  onChange={(e) => setCheckOutDate(e.target.value)}
+  required
+  className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-gray-900"
+  style={{ colorScheme: "light" }}
+/>
+
+<button
+  type="button"
+  onClick={() => {
+    if (!guestName || !guestPhone || !selectedRoom || !checkInDate || !checkOutDate) {
+      alert("Please complete all booking fields.");
+      return;
+    }
+
+    if (checkOutDate <= checkInDate) {
+      alert("Check-out date must be after check-in date.");
+      return;
+    }
+
+    const message = `Hello, I would like to enquire about booking at Muktinath Darshan.
+
+Name: ${guestName}
+Phone: ${guestPhone}
+Room: ${selectedRoom}
+Check-in: ${checkInDate}
+Check-out: ${checkOutDate}`;
+
+    window.open(
+      `https://wa.me/9840826738?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  }}
+  className="w-full rounded-lg bg-green-600 px-6 py-4 font-bold text-white hover:bg-green-700"
+>
+  Send Booking Enquiry on WhatsApp
+</button>
+</div>
 
           <a
             href="https://wa.me/9840826738"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-lg bg-green-600 px-8 py-4 font-semibold text-white hover:bg-green-700"
+            className="inline-block rounded-lg bg-green-400 px-8 py-4 font-semibold text-white hover:bg-green-700"
           >
             Contact Us on WhatsApp
           </a>
 
-          <p className="mt-5 text-sm text-amber-200">
-            Replace the placeholder WhatsApp number with the hotel's
-            actual number.
+          <p className="mt-5 text-sm text-amber-500">
+            We will respond to your enquiry as soon as possible.
           </p>
         </div>
       </section>
